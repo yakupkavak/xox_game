@@ -27,13 +27,13 @@ struct GridCellUI: View {
         case .idle:
             EmptyView()
         case .x:
-            Image(systemName: "x")
+            Image(.close2).modifier(MyGridImageModifier())
         case .o:
-            <#code#>
+            Image(.o).modifier(MyGridImageModifier())
         }
     }
 }
 
 #Preview {
-    GridCellUI(station: .constant(.idle), gridType: .black)
+    GridCellUI(station: .constant(.x), gridType: .black)
 }
