@@ -14,11 +14,26 @@ private extension GridCellUI {
 }
 
 struct GridCellUI: View {
+    
+    // MARK: - PROPERTIES
+    
+    @Binding var station: GridStation
+    var gridType: GridLabelType
+    
+    // MARK: - UI
+    
     var body: some View {
-        Text("Grid Cell")
+        switch station {
+        case .idle:
+            EmptyView()
+        case .x:
+            Image(systemName: "x")
+        case .o:
+            <#code#>
+        }
     }
 }
 
 #Preview {
-    GridCellUI()
+    GridCellUI(station: .constant(.idle), gridType: .black)
 }

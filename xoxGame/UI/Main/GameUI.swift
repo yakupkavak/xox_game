@@ -9,6 +9,7 @@ import SwiftUI
 
 struct GameUI: View {
     var body: some View {
+        Text("yakup")
     }
 }
 
