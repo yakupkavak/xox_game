@@ -43,7 +43,7 @@ struct GridUI: View {
             LazyVGrid(columns: columns) {
                 ForEach($cellList) { cell in
                     GridCellUI(station: cell.station, gridType: cell.labelType.wrappedValue).onTapGesture {
-                        clickCell()
+                        clickCell(cell.wrappedValue)
                     }
                 }
             }
@@ -57,7 +57,12 @@ struct GridUI: View {
 // MARK: - PRIVATE HELPERS
 
 private extension GridUI {
-    func clickCell(){
+    func clickCell(_ model: GridModel){
+        guard model.station == .idle, let index = cellList.firstIndex(where: {$0.id == model.id}) else {
+            return
+        }
+        cellList[index].station = user == .x ? .x : .o
+        user = (user == .x) ? .o : .x
     }
 }
 
