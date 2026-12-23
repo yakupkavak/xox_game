@@ -9,6 +9,6 @@ import SwiftUI
 
 struct MyGridImageModifier: ImageModifier {
     func body(image: Image) -> some View {
-        image.resizable().scaledToFit()
+        image.resizable().scaledToFit().padding()
     }
 }
